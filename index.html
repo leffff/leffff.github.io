@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,238 +8,345 @@
 <meta property="og:title" content="Lev Novitskiy">
 <meta property="og:description" content="Generative models researcher at Kandinsky Lab: video diffusion, distillation, fast generation.">
 <meta property="og:image" content="https://github.com/leffff.png">
+<meta name="theme-color" content="#101113">
 <link rel="icon" href="https://github.com/leffff.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 <style>
-  :root {
-    --bg: #fbfaf7; --fg: #1c1b19; --muted: #6b6860; --line: #e4e1d9;
-    --accent: #0b6e4f; --chip: #efede6;
+  :root, :root[data-theme="dark"] {
+    --bg: #101113; --surface: #1f2226; --surface-2: #292c31;
+    --text: #f2f4f6; --muted: #9097a0; --line: rgba(255,255,255,.12);
+    --accent: #37bc97; --accent-hover: #54cdab; --on-accent: #ffffff;
+    --glow: 55,188,151; --chip: rgba(55,188,151,.14);
   }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #151614; --fg: #ebe9e3; --muted: #9a978e; --line: #2c2d2a; --accent: #76e0b7; --chip: #222320; }
+  :root[data-theme="light"] {
+    --bg: #f2f4f6; --surface: #ffffff; --surface-2: #eceff2;
+    --text: #101113; --muted: #5b626b; --line: rgba(16,17,19,.12);
+    --accent: #1f9a79; --accent-hover: #37bc97; --on-accent: #ffffff;
+    --glow: 55,188,151; --chip: rgba(55,188,151,.16);
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0; color: var(--text); background: var(--bg);
+    background-image: linear-gradient(0deg, rgba(var(--glow), .22) 0, transparent 260px);
+    background-repeat: no-repeat; background-position: bottom; background-attachment: fixed;
+    font: 16px/1.65 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   }
-  main { max-width: 760px; margin: 0 auto; padding: 56px 20px 80px; }
   a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  header { display: flex; gap: 28px; align-items: center; margin-bottom: 28px; }
-  header img { width: 128px; height: 128px; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid var(--line); }
-  h1 { font: 600 40px/1.1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; margin: 0 0 8px; letter-spacing: -0.01em; }
-  .role { color: var(--muted); margin: 0 0 12px; }
-  nav.links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 15px; }
-  h2 {
-    font: 600 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);
-    margin: 48px 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+  a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+  /* floating header */
+  .top {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--surface) 86%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(var(--glow), .35);
+    box-shadow: 0 2px 18px rgba(var(--glow), .18);
   }
-  p { margin: 0 0 14px; }
-  ul.items { list-style: none; margin: 0; padding: 0; }
-  ul.items > li { padding: 12px 0; border-bottom: 1px solid var(--line); }
-  ul.items > li:last-child { border-bottom: 0; }
-  .t { font-weight: 600; }
-  .m { color: var(--muted); font-size: 15px; }
-  .me { color: var(--fg); font-weight: 600; }
-  .tags { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
-  .tags a, .tags span { font-size: 13px; background: var(--chip); padding: 2px 9px; border-radius: 999px; }
-  .tags span { color: var(--muted); }
-  .row { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
-  .row .when { color: var(--muted); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  figure.feature { margin: 0; }
-  figure.feature video { display: block; width: 100%; aspect-ratio: 3 / 2; background: #000; border-radius: 10px; object-fit: contain; }
-  figure.feature figcaption { margin-top: 12px; }
-  footer { margin-top: 56px; color: var(--muted); font-size: 14px; }
-  @media (max-width: 560px) {
-    main { padding: 32px 16px 56px; }
-    header { flex-direction: column; align-items: flex-start; gap: 16px; }
-    header img { width: 96px; height: 96px; }
-    h1 { font-size: 32px; }
-    .row { flex-direction: column; gap: 0; }
+  .top-in { max-width: 980px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 14px; }
+  .name { font-size: 1.6rem; font-weight: 700; margin: 0; white-space: nowrap; letter-spacing: -0.01em; }
+  .icons { display: flex; gap: 10px; align-items: center; }
+  .icons a { color: var(--muted); display: inline-flex; }
+  .icons a:hover { color: var(--accent); }
+  .icons svg { width: 22px; height: 22px; display: block; }
+  .nav { margin-left: auto; display: flex; gap: 16px; font-size: .9rem; font-weight: 500; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { color: var(--muted); white-space: nowrap; }
+  .nav a:hover, .nav a.active { color: var(--accent); text-decoration: none; }
+  .nav a.active { text-shadow: 0 0 12px rgba(var(--glow), .7); }
+  .toggle {
+    flex: none; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 16px; line-height: 1;
+    background: var(--surface-2); border: 1px solid rgba(var(--glow), .35); color: var(--text);
+  }
+
+  /* glowing container */
+  .container {
+    max-width: 900px; margin: 32px auto 40px; padding: 25px 50px 40px;
+    background: var(--surface); border: 1px solid rgba(var(--glow), .35); border-radius: 16px;
+    box-shadow: 0 0 10px rgba(var(--glow), .25), 0 0 25px rgba(var(--glow), .15), 0 0 50px rgba(var(--glow), .08), 0 4px 20px rgba(0,0,0,.1);
+  }
+  .tagline { font-size: 1.1rem; font-weight: 600; margin: 8px 0 22px 14px; }
+  section { padding-top: 22px; margin-top: 26px; position: relative; scroll-margin-top: 70px; }
+  section::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(var(--glow), .7), transparent);
+  }
+  h2 { font-size: 1.6rem; font-weight: 700; margin: 0 0 16px; letter-spacing: -0.01em; }
+  h3 { font-size: 1.12rem; font-weight: 700; margin: 0 0 4px; line-height: 1.4; }
+  p { margin: 0 0 12px; }
+
+  .about { display: grid; grid-template-columns: 1fr 200px; gap: 40px; align-items: center; }
+  .about-text { padding: 0 0 0 24px; text-align: justify; }
+  .photo {
+    width: 200px; height: 250px; object-fit: cover; border-radius: 14px; display: block;
+    border: 6px solid rgba(var(--glow), .22); box-shadow: 0 0 22px rgba(var(--glow), .25);
+  }
+
+  ul.news { list-style: none; margin: 0; padding: 0; }
+  ul.news li { display: grid; grid-template-columns: 78px 1fr; gap: 12px; padding: 4px 0; align-items: baseline; }
+  .chip {
+    display: inline-block; text-align: center; font-size: .78rem; font-weight: 600; color: var(--accent);
+    background: var(--chip); border-radius: 6px; padding: 2px 6px; white-space: nowrap;
+  }
+
+  .work { padding: 14px 0; }
+  .work + .work { border-top: 1px solid var(--line); }
+  .authors { color: var(--muted); margin: 0 0 6px; font-size: .95rem; }
+  .authors strong { color: var(--text); }
+  .abstract { margin: 0 0 6px; font-size: .97rem; }
+  .links { margin: 0; font-size: .95rem; font-weight: 500; }
+  video.demo { display: block; width: 100%; aspect-ratio: 3 / 2; background: #000; border-radius: 12px; object-fit: contain; margin: 4px 0 14px; border: 1px solid rgba(var(--glow), .35); }
+  .credit { color: var(--muted); font-size: .85rem; }
+
+  .entry { padding: 8px 0; }
+  .entry .meta { color: var(--muted); font-size: .95rem; margin: 0; }
+  ul.plain { margin: 0; padding-left: 20px; }
+  ul.plain li { margin: 4px 0; }
+
+  footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 20px 36px; }
+
+  @media (max-width: 860px) {
+    .top-in { flex-wrap: wrap; row-gap: 6px; }
+    .nav { order: 3; width: 100%; margin-left: 0; }
+    .toggle { margin-left: auto; }
+    .container { margin: 16px 12px 32px; padding: 18px 18px 28px; }
+    .about { grid-template-columns: 1fr; gap: 20px; }
+    .about-text { padding: 0; text-align: left; }
+    .photo { width: 160px; height: 200px; order: -1; }
+    .tagline { margin-left: 0; }
+    .name { font-size: 1.35rem; }
   }
 </style>
 </head>
 <body>
-<main>
 
-<header>
-  <img src="https://github.com/leffff.png" alt="Lev Novitskiy">
-  <div>
-    <h1>Lev Novitskiy</h1>
-    <p class="role">Generative models researcher · Video Posttrain team lead at <a href="https://kandinskylab.ai/">Kandinsky Lab</a> · Moscow</p>
-    <nav class="links">
-      <a href="https://github.com/leffff">GitHub</a>
-      <a href="https://arxiv.org/search/?searchtype=author&amp;query=Novitskiy%2C+L">arXiv</a>
-      <a href="https://www.linkedin.com/in/lev-novitskiy/">LinkedIn</a>
-      <a href="https://t.me/leffffffffffff">Telegram</a>
-      <a href="https://t.me/mlball_days">Channel</a>
-      <a href="mailto:levnovitskiy@gmail.com">Email</a>
+<div class="top">
+  <div class="top-in">
+    <h1 class="name">Lev Novitskiy</h1>
+    <div class="icons">
+      <a href="mailto:levnovitskiy@gmail.com" title="Email" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+      </a>
+      <a href="https://arxiv.org/search/?searchtype=author&amp;query=Novitskiy%2C+L" title="arXiv" aria-label="arXiv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l4 4v15H6z"/><path d="M14 2.5v4h4M9 12h6M9 16h6"/></svg>
+      </a>
+      <a href="https://github.com/leffff" title="GitHub" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/lev-novitskiy/" title="LinkedIn" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="3"/><path d="M7.5 10.5v6M7.5 7.3v.2M11.5 16.5v-6M11.5 13.2c0-1.6 1-2.7 2.5-2.7s2.5 1.1 2.5 2.7v3.3"/></svg>
+      </a>
+      <a href="https://t.me/leffffffffffff" title="Telegram" aria-label="Telegram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3.5 2.5 11l6 2.3 2.2 6.2 3.1-4 4.5 3.3z"/><path d="m8.5 13.3 13-9.8"/></svg>
+      </a>
+    </div>
+    <nav class="nav" id="nav">
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#works">Works</a>
+      <a href="#releases">Releases</a>
+      <a href="#talks">Talks</a>
+      <a href="#experience">Experience</a>
     </nav>
+    <button class="toggle" id="toggle" type="button" aria-label="Switch theme">☀️</button>
   </div>
-</header>
+</div>
 
-<p>I work on large video and audio-video diffusion models and on making them fast: step distillation, adversarial post-training, quantization-aware distillation and few-step generators. I am a core contributor to the Kandinsky video models (4.0, 5.0, 6.0) and their open-source releases.</p>
-<p class="m">Interests: diffusion and flow matching, diffusion distillation, GANs, multimodal generation.</p>
+<div class="container">
 
-<h2>Featured</h2>
-<figure class="feature">
-  <video controls playsinline preload="metadata"
-         poster="https://haoailab.com/blogs/fastkandinsky-6-qad/assets/posters/promo-cheburashka.jpg"
-         src="https://haoailab.com/blogs/fastkandinsky-6-qad/assets/videos/promo-cheburashka.mp4"></video>
-  <figcaption>
-    <div class="t"><a href="https://haoailab.com/blogs/fastkandinsky-6-qad/">FastKandinsky 6 QAD</a> — 30× faster, 39% lighter</div>
-    <div class="m">Kandinsky 6.0 Pro distilled to eight steps with NVFP4 quantization-aware distillation: five-second clips with synchronized audio on a single RTX 5090. A collaboration between Kandinsky Lab and FastVideo (Hao AI Lab, UC San Diego). Blog post by Kirill Kozlov, <span class="me">Lev Novitskiy</span>, Aryan Kumar, Will Lin and Hao Zhang; video from the Hao AI Lab blog.</div>
-    <div class="tags">
-      <a href="https://haoailab.com/blogs/fastkandinsky-6-qad/">Read the post</a>
-      <a href="https://huggingface.co/kandinskylab/FastKandinsky-6.0-Pro-NVPF4-QAD">Model</a>
-      <a href="https://github.com/hao-ai-lab/FastVideo">FastVideo</a>
+  <p class="tagline">Video Posttrain Team Lead @<a href="https://kandinskylab.ai/">Kandinsky Lab</a></p>
+
+  <section id="about">
+    <h2>👋 About Me</h2>
+    <div class="about">
+      <div class="about-text">
+        <p>Greetings!</p>
+        <p>I am a generative models researcher at <a href="https://kandinskylab.ai/">Kandinsky Lab</a> (Sber AI) in Moscow, where I work on large video and audio-video diffusion models and on making them fast. I am a core contributor to the Kandinsky video models (4.0, 5.0, 6.0) and their open-source releases. Before that I worked on generative models for materials design at <a href="https://airi.net">AIRI</a>.</p>
+        <p>My research interests include but are not limited to <strong>Diffusion Distillation</strong>, <strong>Video Generation</strong>, <strong>Flow Matching</strong>, <strong>GANs</strong>, and <strong>Efficient AI</strong>.</p>
+        <p>I also write a Telegram channel: <a href="https://t.me/mlball_days">@mlball_days</a>.</p>
+      </div>
+      <img class="photo" src="https://github.com/leffff.png" alt="Lev Novitskiy">
     </div>
-  </figcaption>
-</figure>
+  </section>
 
-<h2>Publications</h2>
-<ul class="items">
-  <li>
-    <div class="row"><span class="t"><a href="https://arxiv.org/abs/2610.19290">Kandinsky S2V 1.0: Audio-Driven Avatar Video Generation</a></span><span class="when">2026</span></div>
-    <div class="m">N. Semenov, A. Riabinin, S. Bassenko, A. Averchenkova, J. Agafonova, A. Aliaskina, K. Kozlov, <span class="me">L. Novitskiy</span>, N. Samsonov, N. Gerasimenko, D. Dimitrov</div>
-    <div class="m">Technical report</div>
-  </li>
-  <li>
-    <div class="row"><span class="t"><a href="https://arxiv.org/abs/2610.05608">Kandinsky 6.0 Video: Foundation Models for Synchronized Video and Audio Generation</a></span><span class="when">2026</span></div>
-    <div class="m">Team Kandinsky (incl. <span class="me">L. Novitskiy</span>)</div>
-    <div class="m">Technical report</div>
-  </li>
-  <li>
-    <div class="row"><span class="t"><a href="https://arxiv.org/abs/2605.29920">Midpoint Generative Models</a></span><span class="when">2026</span></div>
-    <div class="m">D. Shlenskii, N. Gushchin, <span class="me">L. Novitskiy</span>, D. V. Dylov, A. Korotin</div>
-    <div class="m">NeurIPS 2026</div>
-  </li>
-  <li>
-    <div class="row"><span class="t"><a href="https://arxiv.org/abs/2511.14993">Kandinsky 5.0: A Family of Foundation Models for Image and Video Generation</a></span><span class="when">2025</span></div>
-    <div class="m">V. Arkhipkin, V. Korviakov, N. Gerasimenko, D. Parkhomenko, V. Vasilev, A. Letunovskiy, N. Vaulin, M. Kovaleva, I. Kirillov, <span class="me">L. Novitskiy</span>, et al.</div>
-    <div class="m">Technical report</div>
-  </li>
-  <li>
-    <div class="row"><span class="t"><a href="https://arxiv.org/abs/2506.07863">VIVAT: Virtuous Improving VAE Training through Artifact Mitigation</a></span><span class="when">2025</span></div>
-    <div class="m"><span class="me">L. Novitskiy</span>, V. Vasilev, M. Kovaleva, V. Arkhipkin, D. Dimitrov</div>
-  </li>
-  <li>
-    <div class="row"><span class="t"><a href="https://arxiv.org/abs/2411.03156">Unleashing the Power of Novel Conditional Generative Approaches for New Materials Discovery</a></span><span class="when">2024</span></div>
-    <div class="m"><span class="me">L. Novitskiy</span>, V. Lazarev, M. Tiutiulnikov, N. Vakhrameev, R. Eremin, I. Humonen, A. Kuznetsov, D. Dimitrov, S. Budennyy</div>
-    <div class="tags"><a href="https://github.com/AIRI-Institute/conditional-crystal-generation">Code</a></div>
-  </li>
-</ul>
+  <section id="news">
+    <h2>🔥 News</h2>
+    <ul class="news">
+      <li><span class="chip">Nov 2026</span><span>🎉 <a href="https://haoailab.com/blogs/fastkandinsky-6-qad/">FastKandinsky 6 QAD</a> is out — a collaboration of Kandinsky Lab and Hao AI Lab (UC San Diego).</span></li>
+      <li><span class="chip">Nov 2026</span><span>🎤 Two lectures at <a href="https://dls.samcs.ru/diffusionweek">Diffusion Week</a> (Deep Learning School): alignment and distillation of diffusion models.</span></li>
+      <li><span class="chip">Oct 2026</span><span>🎉 <a href="https://github.com/kandinskylab/kandinsky-6">Kandinsky 6.0 Video</a> and <a href="https://github.com/kandinskylab/kandinsky-s2v">Kandinsky S2V 1.0</a> are open-sourced.</span></li>
+      <li><span class="chip">2026</span><span>🎉 <a href="https://arxiv.org/abs/2605.29920">Midpoint Generative Models</a> is accepted to NeurIPS 2026.</span></li>
+      <li><span class="chip">Nov 2025</span><span>🎉 <a href="https://github.com/kandinskylab/kandinsky-5">Kandinsky 5.0</a> is released, with the video models integrated into 🤗 Diffusers.</span></li>
+    </ul>
+  </section>
 
-<h2>Kandinsky Lab releases</h2>
-<ul class="items">
-  <li>
-    <div class="row"><span class="t">FastKandinsky 6.0 Pro · NVFP4 QAD</span><span class="when">2026</span></div>
-    <div class="m">Eight-step, quantization-aware distilled Kandinsky 6.0 Pro with synchronized audio; a collaboration between Kandinsky Lab and FastVideo (Hao AI Lab, UC San Diego).</div>
-    <div class="tags">
-      <a href="https://huggingface.co/kandinskylab/FastKandinsky-6.0-Pro-NVPF4-QAD">Model</a>
-      <a href="https://haoailab.com/blogs/fastkandinsky-6-qad/">Blog post</a>
-      <a href="https://haoailab.com/FastVideo/inference/fastkandinsky6/">FastVideo docs</a>
+  <section id="works">
+    <h2>🎨 Selected Works</h2>
+
+    <div class="work">
+      <h3>🌟 FastKandinsky 6 QAD — 30× faster, 39% lighter</h3>
+      <p class="authors">Kirill Kozlov, <strong>Lev Novitskiy</strong>, Aryan Kumar, Will Lin, Hao Zhang (<u>Hao AI Lab blog, 2026</u>)</p>
+      <video class="demo" controls playsinline preload="metadata"
+             poster="https://haoailab.com/blogs/fastkandinsky-6-qad/assets/posters/promo-cheburashka.jpg"
+             src="https://haoailab.com/blogs/fastkandinsky-6-qad/assets/videos/promo-cheburashka.mp4"></video>
+      <p class="abstract">Kandinsky 6.0 Pro distilled to eight steps with NVFP4 quantization-aware distillation: five-second clips with synchronized audio on a single RTX 5090. A collaboration between Kandinsky Lab and FastVideo (Hao AI Lab, UC San Diego).</p>
+      <p class="links">[<a href="https://haoailab.com/blogs/fastkandinsky-6-qad/">Blog</a>] [<a href="https://huggingface.co/kandinskylab/FastKandinsky-6.0-Pro-NVPF4-QAD">HuggingFace</a>] [<a href="https://github.com/hao-ai-lab/FastVideo">Code</a>] [<a href="https://haoailab.com/FastVideo/inference/fastkandinsky6/">Docs</a>] <span class="credit">· video from the Hao AI Lab blog</span></p>
     </div>
-  </li>
-  <li>
-    <div class="row"><span class="t">Kandinsky S2V 1.0</span><span class="when">2026</span></div>
-    <div class="m">Open-source speech-to-video models: an avatar video from a reference frame and a speech track.</div>
-    <div class="tags">
-      <a href="https://github.com/kandinskylab/kandinsky-s2v">Code</a>
-      <a href="https://huggingface.co/kandinskylab/Kandinsky-S2V-1.0-Pro">Models</a>
-      <a href="https://arxiv.org/abs/2610.19290">Paper</a>
+
+    <div class="work">
+      <h3>🌟 Midpoint Generative Models</h3>
+      <p class="authors">Daniil Shlenskii, Nikita Gushchin, <strong>Lev Novitskiy</strong>, Dmitry V. Dylov, Alexander Korotin (<u>NeurIPS 2026</u>)</p>
+      <p class="links">[<a href="https://arxiv.org/abs/2605.29920">Paper</a>]</p>
     </div>
-  </li>
-  <li>
-    <div class="row"><span class="t">Kandinsky 6.0 Video</span><span class="when">2026</span></div>
-    <div class="m">Open-source foundation models for synchronized video and audio generation (Lite and Pro).</div>
-    <div class="tags">
-      <a href="https://github.com/kandinskylab/kandinsky-6">Code</a>
-      <a href="https://huggingface.co/kandinskylab">Models</a>
-      <a href="https://arxiv.org/abs/2610.05608">Paper</a>
+
+    <div class="work">
+      <h3>🌟 Kandinsky 6.0 Video: Foundation Models for Synchronized Video and Audio Generation</h3>
+      <p class="authors">Team Kandinsky, incl. <strong>Lev Novitskiy</strong> (<u>Technical report, 2026</u>)</p>
+      <p class="links">[<a href="https://arxiv.org/abs/2610.05608">Paper</a>] [<a href="https://github.com/kandinskylab/kandinsky-6">Code</a>] [<a href="https://huggingface.co/kandinskylab">HuggingFace</a>]</p>
     </div>
-  </li>
-  <li>
-    <div class="row"><span class="t">Kandinsky 5.0</span><span class="when">2025</span></div>
-    <div class="m">Family of image and video foundation models. I worked on the video line and its distilled versions (100 → 16 steps), the 🤗 Diffusers integration, and Kandinsky 5 support and QAD training in FastVideo.</div>
-    <div class="tags">
-      <a href="https://github.com/kandinskylab/kandinsky-5">Code</a>
-      <a href="https://kandinskylab.github.io/kandinsky-5/">Project page</a>
-      <a href="https://arxiv.org/abs/2511.14993">Paper</a>
-      <a href="https://habr.com/ru/companies/sberbank/articles/971154/">Habr</a>
-      <a href="https://github.com/huggingface/diffusers/pull/12478">Diffusers: Video Lite</a>
-      <a href="https://github.com/huggingface/diffusers/pull/12520">Diffusers: 10 s / NABLA</a>
-      <a href="https://github.com/huggingface/diffusers/pull/12664">Diffusers: Video Pro, Image Lite</a>
-      <a href="https://github.com/hao-ai-lab/FastVideo/pull/1601">FastVideo: QAD pipeline</a>
+
+    <div class="work">
+      <h3>🌟 Kandinsky 5.0: A Family of Foundation Models for Image and Video Generation</h3>
+      <p class="authors">Vladimir Arkhipkin, Vladimir Korviakov, Nikolai Gerasimenko, Denis Parkhomenko, Viacheslav Vasilev, Alexey Letunovskiy, Nikolai Vaulin, Maria Kovaleva, Ivan Kirillov, <strong>Lev Novitskiy</strong>, et al. (<u>Technical report, 2025</u>)</p>
+      <p class="links">[<a href="https://arxiv.org/abs/2511.14993">Paper</a>] [<a href="https://github.com/kandinskylab/kandinsky-5">Code</a>] [<a href="https://kandinskylab.github.io/kandinsky-5/">Page</a>] [<a href="https://huggingface.co/kandinskylab">HuggingFace</a>]</p>
     </div>
-  </li>
-  <li>
-    <div class="row"><span class="t">Kandinsky 4.0 T2V Flash</span><span class="when">2024</span></div>
-    <div class="m">Distilled text-to-video model. Training pipeline, model training and distillation.</div>
-    <div class="tags">
-      <a href="https://github.com/ai-forever/Kandinsky-4">Code</a>
-      <a href="https://habr.com/ru/companies/sberbank/articles/866156/">Habr</a>
+
+    <div class="work">
+      <h3>Kandinsky S2V 1.0: Audio-Driven Avatar Video Generation</h3>
+      <p class="authors">Nikolay Semenov, Artem Riabinin, Sergey Bassenko, Anna Averchenkova, Julia Agafonova, Anastasia Aliaskina, Kirill Kozlov, <strong>Lev Novitskiy</strong>, Nikita Samsonov, Nikolai Gerasimenko, Denis Dimitrov (<u>Technical report, 2026</u>)</p>
+      <p class="links">[<a href="https://arxiv.org/abs/2610.19290">Paper</a>] [<a href="https://github.com/kandinskylab/kandinsky-s2v">Code</a>] [<a href="https://huggingface.co/kandinskylab/Kandinsky-S2V-1.0-Pro">HuggingFace</a>]</p>
     </div>
-  </li>
-</ul>
 
-<h2>Talks</h2>
-<ul class="items">
-  <li>
-    <div class="row"><span class="t">Kandinsky 5.0 tutorial</span><span class="when">Sep 2026</span></div>
-    <div class="m">ECCV 2026, Malmö · with Maria Kovaleva · the training and generation pipeline of Kandinsky 5.0</div>
-  </li>
-  <li>
-    <div class="row"><span class="t"><a href="https://dls.samcs.ru/diffusionweek">Дистилляция диффузионных моделей</a></span><span class="when">Nov 2026</span></div>
-    <div class="m">Diffusion Week, Deep Learning School · in Russian</div>
-  </li>
-  <li>
-    <div class="row"><span class="t"><a href="https://dls.samcs.ru/diffusionweek">Алайнмент диффузионных моделей</a></span><span class="when">Nov 2026</span></div>
-    <div class="m">Diffusion Week, Deep Learning School · in Russian</div>
-  </li>
-  <li>
-    <div class="t"><a href="https://youtu.be/7nQU1vYDEWI">Почему нейросети генерируют видео так долго? Из 100 шагов в 16</a></div>
-    <div class="m">Open lecture, AI Talent Hub (ITMO) · in Russian · video</div>
-  </li>
-  <li>
-    <div class="t"><a href="https://www.youtube.com/watch?v=aLcdGBcaWZ0">Как зафайнтюнить вашу любимую диффузионную модель</a></div>
-    <div class="m">Master class, Practical ML Conf (Yandex) · with Vera Soboleva · in Russian · video</div>
-  </li>
-  <li>
-    <div class="t"><a href="https://www.youtube.com/watch?v=oNNcHlKjGVo">Деревья решений, Bagging, Random Forest, Boosting</a></div>
-    <div class="m">Lecture, AI Knowledge Club (MISIS) · in Russian · video</div>
-  </li>
-</ul>
+    <div class="work">
+      <h3>VIVAT: Virtuous Improving VAE Training through Artifact Mitigation</h3>
+      <p class="authors"><strong>Lev Novitskiy</strong>, Viacheslav Vasilev, Maria Kovaleva, Vladimir Arkhipkin, Denis Dimitrov (<u>2025</u>)</p>
+      <p class="links">[<a href="https://arxiv.org/abs/2506.07863">Paper</a>]</p>
+    </div>
 
-<h2>Experience</h2>
-<ul class="items">
-  <li>
-    <div class="row"><span class="t">Kandinsky Lab, Sber AI</span><span class="when">2024 — now</span></div>
-    <div class="m">Video diffusion pre-training and post-training: distillation, adversarial training, large-scale multi-GPU pipelines.</div>
-  </li>
-  <li>
-    <div class="row"><span class="t">AIRI</span><span class="when">2023 — 2024</span></div>
-    <div class="m">Generative models for crystal structure generation and new materials design.</div>
-  </li>
-  <li>
-    <div class="row"><span class="t">Sber, Cyber Security</span><span class="when">2022 — 2024</span></div>
-    <div class="m">Graph neural networks and sequence models for fraud detection.</div>
-  </li>
-</ul>
+    <div class="work">
+      <h3>Unleashing the Power of Novel Conditional Generative Approaches for New Materials Discovery</h3>
+      <p class="authors"><strong>Lev Novitskiy</strong>, Vladimir Lazarev, Mikhail Tiutiulnikov, Nikita Vakhrameev, Roman Eremin, Innokentiy Humonen, Andrey Kuznetsov, Denis Dimitrov, Semen Budennyy (<u>2024</u>)</p>
+      <p class="links">[<a href="https://arxiv.org/abs/2411.03156">Paper</a>] [<a href="https://github.com/AIRI-Institute/conditional-crystal-generation">Code</a>]</p>
+    </div>
+  </section>
 
-<h2>Open source</h2>
-<ul class="items">
-  <li><span class="t"><a href="https://github.com/leffff/graphormer-pyg">graphormer-pyg</a></span> <span class="m">— Microsoft Graphormer rewritten in PyTorch Geometric</span></li>
-  <li><span class="t"><a href="https://github.com/leffff/FlowModels">FlowModels</a></span> <span class="m">— implementations and tests of flow-matching-based models</span></li>
-  <li><span class="t"><a href="https://github.com/leffff/adversarial-diffusion-distillation">adversarial-diffusion-distillation</a></span> <span class="m">— an implementation of ADD</span></li>
-  <li><span class="t"><a href="https://github.com/leffff/Diffusion-Reward-Modeling-for-Text-Rendering">Diffusion-Reward-Modeling-for-Text-Rendering</a></span> <span class="m">— comparison of diffusion RLHF algorithms for text rendering</span></li>
-  <li><span class="t"><a href="https://github.com/leffff/diffusion-forcing">diffusion-forcing</a></span> <span class="m">— a simple implementation of Diffusion Forcing with flow matching</span></li>
-</ul>
+  <section id="releases">
+    <h2>🚀 Kandinsky Lab Releases</h2>
 
-<footer>© Lev Novitskiy</footer>
+    <div class="work">
+      <h3>FastKandinsky 6.0 Pro · NVFP4 QAD <span class="chip">2026</span></h3>
+      <p class="abstract">Eight-step, quantization-aware distilled Kandinsky 6.0 Pro, released together with FastVideo.</p>
+      <p class="links">[<a href="https://huggingface.co/kandinskylab/FastKandinsky-6.0-Pro-NVPF4-QAD">HuggingFace</a>] [<a href="https://haoailab.com/blogs/fastkandinsky-6-qad/">Blog</a>] [<a href="https://haoailab.com/FastVideo/inference/fastkandinsky6/">Docs</a>]</p>
+    </div>
 
-</main>
+    <div class="work">
+      <h3>Kandinsky S2V 1.0 <span class="chip">2026</span></h3>
+      <p class="abstract">Open-source speech-to-video models: an avatar video from a reference frame and a speech track.</p>
+      <p class="links">[<a href="https://github.com/kandinskylab/kandinsky-s2v">Code</a>] [<a href="https://huggingface.co/kandinskylab/Kandinsky-S2V-1.0-Pro">HuggingFace</a>] [<a href="https://arxiv.org/abs/2610.19290">Paper</a>]</p>
+    </div>
+
+    <div class="work">
+      <h3>Kandinsky 6.0 Video <span class="chip">2026</span></h3>
+      <p class="abstract">Open-source foundation models for synchronized video and audio generation (Lite and Pro).</p>
+      <p class="links">[<a href="https://github.com/kandinskylab/kandinsky-6">Code</a>] [<a href="https://huggingface.co/kandinskylab">HuggingFace</a>] [<a href="https://arxiv.org/abs/2610.05608">Paper</a>]</p>
+    </div>
+
+    <div class="work">
+      <h3>Kandinsky 5.0 <span class="chip">2025</span></h3>
+      <p class="abstract">A family of image and video foundation models. I worked on the video line and its distilled versions (100 → 16 steps), the 🤗 Diffusers integration, and Kandinsky 5 support and QAD training in FastVideo.</p>
+      <p class="links">[<a href="https://github.com/kandinskylab/kandinsky-5">Code</a>] [<a href="https://kandinskylab.github.io/kandinsky-5/">Page</a>] [<a href="https://arxiv.org/abs/2511.14993">Paper</a>] [<a href="https://habr.com/ru/companies/sberbank/articles/971154/">Habr</a>] [<a href="https://github.com/huggingface/diffusers/pull/12478">Diffusers: Video Lite</a>] [<a href="https://github.com/huggingface/diffusers/pull/12520">Diffusers: 10 s</a>] [<a href="https://github.com/huggingface/diffusers/pull/12664">Diffusers: Video Pro</a>] [<a href="https://github.com/hao-ai-lab/FastVideo/pull/1601">FastVideo QAD</a>]</p>
+    </div>
+
+    <div class="work">
+      <h3>Kandinsky 4.0 T2V Flash <span class="chip">2024</span></h3>
+      <p class="abstract">Distilled text-to-video model. Training pipeline, model training and distillation.</p>
+      <p class="links">[<a href="https://github.com/ai-forever/Kandinsky-4">Code</a>] [<a href="https://habr.com/ru/companies/sberbank/articles/866156/">Habr</a>]</p>
+    </div>
+  </section>
+
+  <section id="talks">
+    <h2>🎤 Talks</h2>
+
+    <div class="entry">
+      <h3><a href="https://dls.samcs.ru/diffusionweek">Дистилляция диффузионных моделей</a></h3>
+      <p class="meta">Diffusion Week, Deep Learning School · Nov 2026 · in Russian</p>
+    </div>
+    <div class="entry">
+      <h3><a href="https://dls.samcs.ru/diffusionweek">Алайнмент диффузионных моделей</a></h3>
+      <p class="meta">Diffusion Week, Deep Learning School · Nov 2026 · in Russian</p>
+    </div>
+    <div class="entry">
+      <h3><a href="https://youtu.be/7nQU1vYDEWI">Почему нейросети генерируют видео так долго? Из 100 шагов в 16</a></h3>
+      <p class="meta">Open lecture, AI Talent Hub (ITMO) · in Russian · video</p>
+    </div>
+    <div class="entry">
+      <h3><a href="https://www.youtube.com/watch?v=aLcdGBcaWZ0">Как зафайнтюнить вашу любимую диффузионную модель</a></h3>
+      <p class="meta">Master class, Practical ML Conf (Yandex) · with Vera Soboleva · in Russian · video</p>
+    </div>
+    <div class="entry">
+      <h3><a href="https://www.youtube.com/watch?v=oNNcHlKjGVo">Деревья решений, Bagging, Random Forest, Boosting</a></h3>
+      <p class="meta">Lecture, AI Knowledge Club (MISIS) · in Russian · video</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>💻 Work Experience</h2>
+    <div class="entry">
+      <h3>Kandinsky Lab, Sber AI</h3>
+      <p class="meta">Apr. 2024 - Present · video diffusion pre-training and post-training: distillation, adversarial training, large-scale multi-GPU pipelines</p>
+    </div>
+    <div class="entry">
+      <h3>AIRI</h3>
+      <p class="meta">Apr. 2023 - May 2024 · generative models for crystal structure generation and new materials design</p>
+    </div>
+    <div class="entry">
+      <h3>Sber, Cyber Security</h3>
+      <p class="meta">Jul. 2022 - Apr. 2024 · graph neural networks and sequence models for fraud detection</p>
+    </div>
+  </section>
+
+  <section id="opensource">
+    <h2>🛠 Open Source</h2>
+    <ul class="plain">
+      <li><a href="https://github.com/leffff/graphormer-pyg">graphormer-pyg</a> — Microsoft Graphormer rewritten in PyTorch Geometric</li>
+      <li><a href="https://github.com/leffff/FlowModels">FlowModels</a> — implementations and tests of flow-matching-based models</li>
+      <li><a href="https://github.com/leffff/adversarial-diffusion-distillation">adversarial-diffusion-distillation</a> — an implementation of ADD</li>
+      <li><a href="https://github.com/leffff/Diffusion-Reward-Modeling-for-Text-Rendering">Diffusion-Reward-Modeling-for-Text-Rendering</a> — comparison of diffusion RLHF algorithms for text rendering</li>
+      <li><a href="https://github.com/leffff/diffusion-forcing">diffusion-forcing</a> — a simple implementation of Diffusion Forcing with flow matching</li>
+      <li>Contributor: <a href="https://github.com/huggingface/diffusers">Diffusers</a>, <a href="https://github.com/hao-ai-lab/FastVideo">FastVideo</a>, <a href="https://github.com/NVlabs/FastGen">FastGen</a></li>
+    </ul>
+  </section>
+
+</div>
+
+<footer>© 2026 Lev Novitskiy</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('toggle');
+    function paint() { btn.textContent = root.dataset.theme === 'light' ? '🌙' : '☀️'; }
+    btn.addEventListener('click', function () {
+      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+      paint();
+    });
+    paint();
+
+    var links = [].slice.call(document.querySelectorAll('#nav a'));
+    var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    function spy() {
+      var y = window.scrollY + 120, cur = 0;
+      secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
+      links.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
+    }
+    window.addEventListener('scroll', spy, { passive: true });
+    spy();
+  })();
+</script>
 </body>
 </html>
