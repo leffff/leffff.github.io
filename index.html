@@ -108,6 +108,13 @@
   ul.plain { margin: 0; padding-left: 20px; }
   ul.plain li { margin: 4px 0; }
 
+  ul.repos { list-style: none; margin: 0 0 14px; padding: 0; }
+  ul.repos li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  ul.repos li:last-child { border-bottom: 0; }
+  .repo a { font-weight: 600; }
+  .desc { color: var(--muted); font-size: .95rem; }
+  .stars { flex: none; font-size: .85rem; font-weight: 600; color: var(--accent); background: var(--chip); border-radius: 6px; padding: 2px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  h3.sub { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 14px 0 4px; }
   footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 20px 36px; }
 
   @media (max-width: 860px) {
@@ -152,6 +159,7 @@
       <a href="#releases">Releases</a>
       <a href="#talks">Talks</a>
       <a href="#experience">Experience</a>
+      <a href="#opensource">Open Source</a>
     </nav>
     <button class="toggle" id="toggle" type="button" aria-label="Switch theme">☀️</button>
   </div>
@@ -307,14 +315,24 @@
   </section>
 
   <section id="opensource">
-    <h2>🛠 Open Source</h2>
-    <ul class="plain">
-      <li><a href="https://github.com/leffff/graphormer-pyg">graphormer-pyg</a> — Microsoft Graphormer rewritten in PyTorch Geometric</li>
-      <li><a href="https://github.com/leffff/FlowModels">FlowModels</a> — implementations and tests of flow-matching-based models</li>
-      <li><a href="https://github.com/leffff/adversarial-diffusion-distillation">adversarial-diffusion-distillation</a> — an implementation of ADD</li>
-      <li><a href="https://github.com/leffff/Diffusion-Reward-Modeling-for-Text-Rendering">Diffusion-Reward-Modeling-for-Text-Rendering</a> — comparison of diffusion RLHF algorithms for text rendering</li>
-      <li><a href="https://github.com/leffff/diffusion-forcing">diffusion-forcing</a> — a simple implementation of Diffusion Forcing with flow matching</li>
-      <li>Contributor: <a href="https://github.com/huggingface/diffusers">Diffusers</a>, <a href="https://github.com/hao-ai-lab/FastVideo">FastVideo</a>, <a href="https://github.com/NVlabs/FastGen">FastGen</a></li>
+    <h2>⭐ Top Open Source Projects</h2>
+    <h3 class="sub">My repositories</h3>
+    <ul class="repos">
+      <li><span class="repo"><a href="https://github.com/leffff/graphormer-pyg">graphormer-pyg</a> <span class="desc">— Microsoft Graphormer rewritten in PyTorch Geometric</span></span><span class="stars" data-repo="leffff/graphormer-pyg" title="GitHub stars">★ 168</span></li>
+      <li><span class="repo"><a href="https://github.com/leffff/FlowModels">FlowModels</a> <span class="desc">— implementations and tests of flow-matching-based models</span></span><span class="stars" data-repo="leffff/FlowModels" title="GitHub stars">★ 125</span></li>
+      <li><span class="repo"><a href="https://github.com/leffff/adversarial-diffusion-distillation">adversarial-diffusion-distillation</a> <span class="desc">— an implementation of Adversarial Diffusion Distillation</span></span><span class="stars" data-repo="leffff/adversarial-diffusion-distillation" title="GitHub stars">★ 98</span></li>
+      <li><span class="repo"><a href="https://github.com/leffff/Diffusion-Reward-Modeling-for-Text-Rendering">Diffusion-Reward-Modeling-for-Text-Rendering</a> <span class="desc">— comparison of diffusion RLHF algorithms for text rendering</span></span><span class="stars" data-repo="leffff/Diffusion-Reward-Modeling-for-Text-Rendering" title="GitHub stars">★ 70</span></li>
+      <li><span class="repo"><a href="https://github.com/leffff/pytorch-hypersphere">pytorch-hypersphere</a> <span class="desc">— Euclidean-to-hyperspherical coordinate transforms in PyTorch</span></span><span class="stars" data-repo="leffff/pytorch-hypersphere" title="GitHub stars">★ 18</span></li>
+      <li><span class="repo"><a href="https://github.com/leffff/fast-ensemble">fast-ensemble</a> <span class="desc">— a library for high-level model ensembling</span></span><span class="stars" data-repo="leffff/fast-ensemble" title="GitHub stars">★ 12</span></li>
+    </ul>
+    <h3 class="sub">Projects I contribute to</h3>
+    <ul class="repos">
+      <li><span class="repo"><a href="https://github.com/huggingface/diffusers">huggingface/diffusers</a> <span class="desc">— Kandinsky 5.0 pipelines</span></span><span class="stars" data-repo="huggingface/diffusers" title="GitHub stars">★ 35,049</span></li>
+      <li><span class="repo"><a href="https://github.com/hao-ai-lab/FastVideo">hao-ai-lab/FastVideo</a> <span class="desc">— Kandinsky 5 and 6 support, QAD training pipeline</span></span><span class="stars" data-repo="hao-ai-lab/FastVideo" title="GitHub stars">★ 4,873</span></li>
+      <li><span class="repo"><a href="https://github.com/NVlabs/FastGen">NVlabs/FastGen</a> <span class="desc">— fast generation from diffusion models</span></span><span class="stars" data-repo="NVlabs/FastGen" title="GitHub stars">★ 1,142</span></li>
+      <li><span class="repo"><a href="https://github.com/kandinskylab/kandinsky-5">kandinskylab/kandinsky-5</a> <span class="desc">— image and video foundation models</span></span><span class="stars" data-repo="kandinskylab/kandinsky-5" title="GitHub stars">★ 853</span></li>
+      <li><span class="repo"><a href="https://github.com/kandinskylab/kandinsky-6">kandinskylab/kandinsky-6</a> <span class="desc">— synchronized video and audio generation</span></span><span class="stars" data-repo="kandinskylab/kandinsky-6" title="GitHub stars">★ 350</span></li>
+      <li><span class="repo"><a href="https://github.com/ai-forever/Kandinsky-4">ai-forever/Kandinsky-4</a> <span class="desc">— text-to-video models</span></span><span class="stars" data-repo="ai-forever/Kandinsky-4" title="GitHub stars">★ 149</span></li>
     </ul>
   </section>
 
@@ -342,6 +360,14 @@
     }
     window.addEventListener('scroll', spy, { passive: true });
     spy();
+
+    // refresh star counts from the GitHub API; the numbers in the markup are the fallback
+    [].forEach.call(document.querySelectorAll('.stars[data-repo]'), function (el) {
+      fetch('https://api.github.com/repos/' + el.dataset.repo)
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d && typeof d.stargazers_count === 'number') el.textContent = '★ ' + d.stargazers_count.toLocaleString('en-US'); })
+        .catch(function () {});
+    });
   })();
 </script>
 </body>
